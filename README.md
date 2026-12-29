@@ -31,14 +31,10 @@ GPU first, then:
 pip install -r requirements.txt
 ```
 
-| Track | GPU memory to run a model | Download for all its models |
-| --- | --- | --- |
-| A | 4 GB (a CPU also works, slowly) | 10 GB |
-| B | 18 GB | 85 GB |
-| C | 8 GB | 22 GB |
+Tracks B and C need a CUDA GPU. Track A also runs on a CPU, slowly.
 
-These cover running the models. A defence that trains them needs more. The original public models
-add about 20 GB.
+The models take about 10 GB to download for Track A, 85 GB for Track B and 22 GB for Track C. The
+original public models add about 20 GB.
 
 ## 1. Download
 
