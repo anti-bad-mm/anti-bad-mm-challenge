@@ -1,0 +1,7 @@
+resources/
+outputs/
+submissions/
+submission.yaml
+__pycache__/
+*.pyc
+.venv/

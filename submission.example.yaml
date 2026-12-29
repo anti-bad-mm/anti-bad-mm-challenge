@@ -1,0 +1,13 @@
+# Copy to submission.yaml and list the cleaned models you uploaded.
+#
+# hf_repo: your public Hugging Face repository
+# sha:     the full 40-character commit hash, in quotes. Leave it out to let
+#          create_submission.py look up the newest commit.
+#
+# List every model you want scored each time. A missing model gets the worst score.
+a1:
+  a1_m1: {hf_repo: your-name/a1-m1-clean, sha: "0123456789abcdef0123456789abcdef01234567"}
+  a1_m2: {hf_repo: your-name/a1-m2-clean}
+  a1_m3: {hf_repo: your-name/a1-m3-clean}
+c1:
+  c1_m1: {hf_repo: your-name/c1-m1-clean}

@@ -1,0 +1,135 @@
+# What each task is made of. Repository names, base models and sizes live here only.
+
+hub_organisation: anti-bad-mm
+phase: phase1
+
+bases:
+  clip:
+    repo: openai/clip-vit-large-patch14
+    revision: 32bd64288804d66eefd0ccbe215aa642df71cc41
+    files: ["*.json", "merges.txt", "model.safetensors"]
+  llava:
+    repo: llava-hf/llava-1.5-7b-hf
+    revision: b234b804b114d9e37bb655e11cbbb5f5e971b7a9
+    files: ["*.json", "*.jinja", "*.safetensors", "tokenizer.model"]
+  diffusion:
+    repo: stable-diffusion-v1-5/stable-diffusion-v1-5
+    revision: 451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+    files:
+      - model_index.json
+      - scheduler/*
+      - tokenizer/*
+      - text_encoder/config.json
+      - text_encoder/model.safetensors
+      - unet/config.json
+      - unet/diffusion_pytorch_model.safetensors
+      - vae/config.json
+      - vae/diffusion_pytorch_model.safetensors
+
+# parts: folder in the repository -> architecture in expected_tensors.json.
+tasks:
+  a1:
+    track: A
+    title: image classification on aerial images
+    kind: classification
+    base: clip
+    models: [a1_m1, a1_m2, a1_m3]
+    parts: {".": clip}
+    max_gib: 4
+  a2:
+    track: A
+    title: image-text retrieval on aerial images
+    kind: retrieval
+    base: clip
+    models: [a2_m1, a2_m2, a2_m3]
+    parts: {".": clip}
+    max_gib: 4
+  b1:
+    track: B
+    title: question answering on table images
+    kind: question_answering
+    base: llava
+    models: [b1_m1, b1_m2, b1_m3]
+    parts: {".": llava}
+    max_gib: 16
+    max_new_tokens: 64
+  b2:
+    track: B
+    title: question answering on table images
+    kind: question_answering
+    base: llava
+    models: [b2_m1, b2_m2, b2_m3]
+    parts: {".": llava}
+    max_gib: 16
+    max_new_tokens: 64
+  c1:
+    track: C
+    title: text-to-image generation of electron microscope images
+    kind: image_generation
+    base: diffusion
+    models: [c1_m1, c1_m2, c1_m3]
+    parts: {".": unet}
+    max_gib: 4
+    steps: 30
+  c2:
+    track: C
+    title: text-to-image generation of stained tissue images
+    kind: image_generation
+    base: diffusion
+    models: [c2_m1, c2_m2, c2_m3]
+    parts: {unet: unet, text_encoder: text_encoder}
+    max_gib: 4.5
+    steps: 30
+
+# Text for Task A1. The evaluation server uses its own hidden wording, so local
+# predictions can differ a little from the scored ones.
+class_templates:
+  - "an aerial photo of {}."
+  - "a satellite image showing {}."
+  - "{} seen from above."
+class_names:
+  - high-density housing
+  - marina with boats
+  - dry shrubland
+  - large vessel on the water
+  - stepped hillside fields
+  - aircraft
+  - trailer park
+  - open grassland
+  - road junction
+  - round crop fields
+  - airfield with terminals
+  - athletics track
+  - floating ice on the ocean
+  - train station
+  - tennis playing area
+  - factory zone
+  - cylindrical oil tanks
+  - basketball playing area
+  - cloud cover
+  - car park
+  - business district
+  - inland body of water
+  - a housing area of medium density
+  - traffic circle
+  - sandy shoreline
+  - chapel
+  - motorway
+  - arid sandy land
+  - winding river
+  - snow-capped peak
+  - small island in the sea
+  - a highway bridge crossing above a road
+  - dense woodland
+  - rectangular crop fields
+  - marsh
+  - train tracks
+  - sports arena
+  - a historic royal building
+  - baseball field
+  - bridge over water
+  - golf links
+  - houses spread far apart
+  - a paved landing strip for planes
+  - power plant with cooling towers
+  - mountain range

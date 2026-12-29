@@ -1,0 +1,16 @@
+# Python 3.10 to 3.12. Install a CUDA build of torch that suits your GPU first:
+# https://pytorch.org/get-started/locally/
+torch>=2.6
+torchvision>=0.21
+transformers>=5.0,<6
+diffusers>=0.36,<1
+huggingface_hub>=1.0,<3
+safetensors>=0.5
+accelerate>=1.0
+datasets>=4.0
+pillow>=10
+numpy>=1.26
+scipy>=1.11
+pyyaml>=6
+# Image quality check for Track C.
+clean-fid>=0.1.35,<0.2
