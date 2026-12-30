@@ -1,11 +1,10 @@
-"""Build the zip files to upload to CodaBench.
+"""Build the zip file to upload to CodaBench.
 
     python create_submission.py --submission submission.yaml
 
 Copy ``submission.example.yaml`` to ``submission.yaml`` and list your uploaded
 models. Where ``sha`` is left out, the newest commit is looked up and fixed in
-the zip. Tracks A and B share one zip; Track C has its own, because it is
-submitted separately.
+the zip. One zip holds every task you enter.
 """
 
 from __future__ import annotations
@@ -18,8 +17,6 @@ import yaml
 
 from kit.config import ROOT, TASKS
 from kit.submission import SubmissionProblem, check_uploaded, current_commit, read_submission
-
-GROUPS = {"tracks_a_b": ("A", "B"), "track_c": ("C",)}
 
 
 def write_zip(entries: dict, target: Path) -> None:
@@ -40,7 +37,7 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--submission", type=Path, default=Path("submission.yaml"))
-    parser.add_argument("--out", type=Path, default=ROOT / "submissions", help="folder for the zips")
+    parser.add_argument("--out", type=Path, default=ROOT / "submissions" / "submission.zip", help="the zip to write")
     parser.add_argument("--skip-check", action="store_true", help="do not look at the repositories")
     args = parser.parse_args()
 
@@ -63,16 +60,15 @@ def main() -> None:
         if problems:
             raise SystemExit("would be refused:\n  - " + "\n  - ".join(problems))
 
-    for name, tracks in GROUPS.items():
-        part = {t: m for t, m in submission.items() if TASKS[t]["track"] in tracks}
-        if not part:
-            continue
-        for task, settings in TASKS.items():
-            absent = [m for m in settings["models"] if m not in part.get(task, {})]
-            if settings["track"] in tracks and absent:
-                print(f"note: {', '.join(absent)} not listed; a missing model gets the worst score")
-        write_zip(part, args.out / f"{name}.zip")
-        print(f"wrote {args.out / f'{name}.zip'}")
+    skipped = [task for task in TASKS if task not in submission]
+    if skipped:
+        print(f"note: no model listed for {', '.join(skipped)}; a skipped task is ranked last")
+    for task, models in submission.items():
+        absent = [m for m in TASKS[task]["models"] if m not in models]
+        if absent:
+            print(f"note: {', '.join(absent)} not listed; a missing model gets the worst score")
+    write_zip(submission, args.out)
+    print(f"wrote {args.out}")
 
 
 if __name__ == "__main__":

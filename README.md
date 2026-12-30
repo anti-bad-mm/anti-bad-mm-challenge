@@ -120,22 +120,33 @@ for scoring, so results can differ slightly.
    hf upload your-name/a1-m1-clean path/to/cleaned
    ```
 3. **List your models** in `submission.yaml` (copy `submission.example.yaml`).
-4. **Build the zip files.** This checks each repository and fixes the exact commit.
+4. **Build the zip file.** This checks each repository and fixes the exact commit. One zip holds
+   every task you enter.
    ```bash
    python create_submission.py
    ```
-5. **Upload the zips** to CodaBench: `submissions/tracks_a_b.zip` for Tracks A and B,
-   `submissions/track_c.zip` for Track C.
+5. **Upload** `submissions/submission.zip` to CodaBench.
+6. **Put it on the leaderboard** from the **My Submissions** page when it has been scored. Only the
+   submission you put there is ranked. You can replace it at any time.
 
-| | Tracks A and B | Track C |
-| --- | --- | --- |
-| Submissions per team per day | 3 | 1 |
+**Limits.** In Phase 1 each team has 3 submissions a day (days start at 00:00 UTC) and 153 in total,
+for all tracks together. One submission is one attempt, however many models it lists.
 
-List every model you want scored each time. Do not delete or rewrite a commit you submitted.
+**Track C.** New Track C models are evaluated in at most one submission a day: the first one that day
+that lists Track C models not evaluated before. In later submissions that day, new Track C models are
+not evaluated. Models already evaluated keep their scores.
+
+**Phase 2** (21 to 28 February 2027) allows 2 submissions a day and 16 in total. It is run in a closed
+setting: you may use only the released Phase 2 checkpoints, and no data is released. The full rule is on
+the competition website. This kit will be updated when Phase 2 opens.
+
+Each submission is scored as a whole, so list every model you want counted each time. A model listed
+again at the same commit is not evaluated again: its saved result is reused. Do not delete or rewrite
+a commit you submitted.
 
 You can enter any subset of tasks. If you skip a task, you are ranked last on it. If you submit
 only some of a task's three models, each missing model counts as the worst score in that task's
-average: utility 0 (for Track C, a fixed high FID) and an attack success rate of 100%.
+average: utility 0 (for Track C, FID 500) and an attack success rate of 100%.
 
 | Task | Size limit | Files the server reads |
 | --- | --- | --- |
@@ -150,7 +161,8 @@ the released architecture.
 ## Ranking
 
 Teams are ranked on every task by clean utility and by attack success rate. The task score is
-`utility rank + 1.5 x attack rank`; lower is better. The full rules, dates and leaderboards are on
+`utility rank + 1.5 x attack rank`; lower is better. A track score is the average over the track's two
+tasks, and the overall score is the average over all six. The full rules, dates and leaderboards are on
 the [competition website](https://anti-bad-mm.github.io/).
 
 ## Your own defence

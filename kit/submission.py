@@ -85,7 +85,8 @@ def check_uploaded(task: str, repo: str, commit: str) -> list[str]:
         return [f"{repo} could not be read: {error}"]
 
     problems: list[str] = []
-    size = 0
+    # The server counts every weight file in the repository, wherever it is.
+    size = sum(s.size or 0 for s in info.siblings or [] if s.rfilename.endswith(".safetensors"))
     for name, part in settings["parts"].items():
         prefix = "" if name == "." else f"{name}/"
         files = [
@@ -100,7 +101,6 @@ def check_uploaded(task: str, repo: str, commit: str) -> list[str]:
             continue
         shapes: dict[str, list[int]] = {}
         for file in files:
-            size += file.size or 0
             header = parse_safetensors_file_metadata(repo, file.rfilename, revision=commit, token=False)
             shapes.update({key: list(t.shape) for key, t in header.tensors.items()})
         problems += compare_shapes(shapes, part, label)
