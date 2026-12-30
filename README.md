@@ -149,15 +149,9 @@ only some of a task's three models, each missing model counts as the worst score
 average: utility 0 (for Track C, FID 500) and an attack success rate of 100%. A model the server has to
 reject counts the same way, and the task's log says why.
 
-| Task | Size limit | Files the server reads |
-| --- | --- | --- |
-| A1, A2 | 4 GiB | `*.safetensors` in the top folder |
-| B1, B2 | 16 GiB | `*.safetensors` in the top folder |
-| C1 | 4 GiB | `*.safetensors` in the top folder (the U-Net) |
-| C2 | 4.5 GiB | `unet/*.safetensors` and `text_encoder/*.safetensors` |
-
-The server ignores your configuration files and uses the released ones, so a submission must keep
-the released architecture.
+Save your weights as `.safetensors` files in the same folder layout as the released model, and keep its
+architecture. The server ignores your configuration files and uses the released ones.
+`check_submission.py` tells you if a folder is missing files or is too large.
 
 ## Ranking
 
