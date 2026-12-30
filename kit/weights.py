@@ -24,6 +24,10 @@ PICKLE_SUFFIXES = {".bin", ".pt", ".pth", ".ckpt", ".pkl"}
 def compare_shapes(found: Mapping[str, list[int]], part: str, where: str) -> list[str]:
     """Problems with a set of tensors, as readable sentences."""
     expected = SHAPES[part]
+    if part == "text_encoder":
+        # Saved with or without this prefix, depending on the transformers version. Both load.
+        expected = {name.removeprefix("text_model."): shape for name, shape in expected.items()}
+        found = {name.removeprefix("text_model."): shape for name, shape in found.items()}
     problems = []
     missing = sorted(set(expected) - set(found))
     if missing:
