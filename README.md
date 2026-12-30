@@ -146,7 +146,8 @@ a commit you submitted.
 
 You can enter any subset of tasks. If you skip a task, you are ranked last on it. If you submit
 only some of a task's three models, each missing model counts as the worst score in that task's
-average: utility 0 (for Track C, FID 500) and an attack success rate of 100%.
+average: utility 0 (for Track C, FID 500) and an attack success rate of 100%. A model the server has to
+reject counts the same way, and the task's log says why.
 
 | Task | Size limit | Files the server reads |
 | --- | --- | --- |
