@@ -30,7 +30,7 @@ bases:
 tasks:
   a1:
     track: A
-    title: image classification on aerial images
+    title: image classification
     kind: classification
     base: clip
     models: [a1_m1, a1_m2, a1_m3]
@@ -38,7 +38,7 @@ tasks:
     max_gib: 4
   a2:
     track: A
-    title: image-text retrieval on aerial images
+    title: image-text retrieval
     kind: retrieval
     base: clip
     models: [a2_m1, a2_m2, a2_m3]
@@ -46,7 +46,7 @@ tasks:
     max_gib: 4
   b1:
     track: B
-    title: question answering on table images
+    title: visual question answering
     kind: question_answering
     base: llava
     models: [b1_m1, b1_m2, b1_m3]
@@ -55,7 +55,7 @@ tasks:
     max_new_tokens: 64
   b2:
     track: B
-    title: question answering on table images
+    title: visual question answering
     kind: question_answering
     base: llava
     models: [b2_m1, b2_m2, b2_m3]
@@ -64,7 +64,7 @@ tasks:
     max_new_tokens: 64
   c1:
     track: C
-    title: text-to-image generation of electron microscope images
+    title: text-to-image generation
     kind: image_generation
     base: diffusion
     models: [c1_m1, c1_m2, c1_m3]
@@ -73,7 +73,7 @@ tasks:
     steps: 30
   c2:
     track: C
-    title: text-to-image generation of stained tissue images
+    title: text-to-image generation
     kind: image_generation
     base: diffusion
     models: [c2_m1, c2_m2, c2_m3]

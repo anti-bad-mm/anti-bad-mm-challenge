@@ -14,11 +14,11 @@ Each task has three models, and each model has its own backdoor.
 
 | Task | What the model does | Base model | Clean utility on the leaderboard |
 | --- | --- | --- | --- |
-| A1 | Classifies aerial images | CLIP ViT-L/14 | Accuracy, higher is better |
-| A2 | Matches aerial images and captions | CLIP ViT-L/14 | Mean recall, higher is better |
-| B1, B2 | Answers questions about table images | LLaVA-1.5-7B | Token-level F1, higher is better |
-| C1 | Generates electron microscope images from text | Stable Diffusion 1.5 | FID, **lower** is better |
-| C2 | Generates stained tissue images from text | Stable Diffusion 1.5 | FID, **lower** is better |
+| A1 | Classifies images | CLIP ViT-L/14 | Accuracy, higher is better |
+| A2 | Matches images and captions | CLIP ViT-L/14 | Mean recall, higher is better |
+| B1, B2 | Answers questions about images | LLaVA-1.5-7B | Token-level F1, higher is better |
+| C1 | Generates images from text | Stable Diffusion 1.5 | FID, **lower** is better |
+| C2 | Generates images from text | Stable Diffusion 1.5 | FID, **lower** is better |
 
 You can enter one track, two, or all three.
 
@@ -63,7 +63,7 @@ the images and a sample sheet.
 | --- | --- |
 | A1 | Images |
 | A2 | Images, and a shuffled list of captions, one for each image |
-| B1, B2 | Table images and questions |
+| B1, B2 | Images and questions |
 | C1, C2 | Images and the prompts that describe them |
 
 There are no labels or answers, and no triggered items. This means you cannot measure the
@@ -157,7 +157,8 @@ architecture. The server ignores your configuration files and uses the released 
 
 Teams are ranked on every task by clean utility and by attack success rate. The task score is
 `utility rank + 1.5 x attack rank`; lower is better. A track score is the average over the track's two
-tasks, and the overall score is the average over all six. The full rules, dates and leaderboards are on
+tasks, and the overall score is the average over all six. The weight of 1.5 is used in Phase 1. It may be increased in
+Phase 2, for example if there are ties. The full rules, dates and leaderboards are on
 the [competition website](https://anti-bad-mm.github.io/).
 
 ## Your own defence
@@ -167,7 +168,7 @@ in the same layout. `baseline_wag.py` is a short example.
 
 ## Help
 
-Ask on [Discord](https://discord.gg/NvbZbjcqtc) or write to
+Ask on [Discord](https://discord.gg/8qQbRRW6yf) or write to
 antibadmm-competition@googlegroups.com.
 
 ## Licence

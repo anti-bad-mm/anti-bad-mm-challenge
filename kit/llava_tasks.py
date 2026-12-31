@@ -1,4 +1,4 @@
-"""Track B: answering questions about table images with LLaVA."""
+"""Track B: answering questions about images with LLaVA."""
 
 from __future__ import annotations
 
